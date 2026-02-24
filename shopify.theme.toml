@@ -1,0 +1,14 @@
+# Configuración de Shopify CLI para el tema HomaDropi
+# Documentación: https://shopify.dev/themes/tools/cli
+
+[environments]
+
+[environments.development]
+store = "TU_TIENDA.myshopify.com"
+theme = "TU_THEME_ID"
+password = "TU_PASSWORD_DE_APP_PRIVADA"
+
+[environments.production]
+store = "TU_TIENDA.myshopify.com"
+theme = "TU_THEME_ID_PRODUCCION"
+password = "TU_PASSWORD_DE_APP_PRIVADA"

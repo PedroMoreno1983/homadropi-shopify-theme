@@ -1,0 +1,238 @@
+{% comment %}
+  Popup Guía Gratis - Editable desde el editor de Shopify
+{% endcomment %}
+
+<div id="popup-guia" class="popup-overlay" style="display: none;" data-section-id="{{ section.id }}">
+  <div class="popup-content">
+    <button class="popup-close" aria-label="Cerrar" onclick="closeGuiaPopup()">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    
+    <div class="popup-body">
+      <div class="popup-image">
+        {% if section.settings.image != blank %}
+          <img src="{{ section.settings.image | img_url: 'master' }}" 
+               alt="{{ section.settings.title }}" 
+               loading="lazy"
+               width="{{ section.settings.image.width }}"
+               height="{{ section.settings.image.height }}">
+        {% else %}
+          {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+        {% endif %}
+      </div>
+      
+      <div class="popup-form">
+        <h3 class="popup-title">{{ section.settings.title }}</h3>
+        <p class="popup-subtitle">{{ section.settings.subtitle }}</p>
+        
+        <form id="guia-form" class="guia-form" action="{{ section.settings.form_action }}" method="POST">
+          <div class="form-group">
+            <label for="nombre">{{ section.settings.name_label }}</label>
+            <input type="text" id="nombre" name="{{ section.settings.name_field_name }}" required placeholder="{{ section.settings.name_placeholder }}">
+          </div>
+          
+          <div class="form-group">
+            <label for="email">{{ section.settings.email_label }}</label>
+            <input type="email" id="email" name="{{ section.settings.email_field_name }}" required placeholder="{{ section.settings.email_placeholder }}">
+          </div>
+          
+          <button type="submit" class="btn btn-primary btn-full">
+            {{ section.settings.button_text }}
+          </button>
+        </form>
+        
+        {% if section.settings.show_note %}
+          <p class="popup-note">{{ section.settings.note_text }}</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  #popup-guia .popup-content {
+    background-color: {{ section.settings.bg_color }};
+  }
+  
+  #popup-guia .popup-title {
+    color: {{ section.settings.title_color }};
+  }
+  
+  #popup-guia .popup-subtitle {
+    color: {{ section.settings.subtitle_color }};
+  }
+  
+  #popup-guia .form-group label {
+    color: {{ section.settings.label_color }};
+  }
+  
+  #popup-guia .form-group input {
+    border-color: {{ section.settings.input_border_color }};
+    color: {{ section.settings.input_text_color }};
+  }
+  
+  #popup-guia .form-group input:focus {
+    border-color: {{ section.settings.input_focus_color }};
+  }
+  
+  #popup-guia .popup-note {
+    color: {{ section.settings.note_color }};
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Popup Guía",
+  "tag": "section",
+  "class": "section-popup-guia",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Contenido"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "¡Obtén tu Guía GRATIS!"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtítulo",
+      "default": "Descarga nuestra guía completa sobre creatina: usos, beneficios y cómo usarla correctamente."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Imagen"
+    },
+    {
+      "type": "header",
+      "content": "Formulario"
+    },
+    {
+      "type": "text",
+      "id": "name_label",
+      "label": "Label del Campo Nombre",
+      "default": "Nombre"
+    },
+    {
+      "type": "text",
+      "id": "name_placeholder",
+      "label": "Placeholder del Campo Nombre",
+      "default": "Tu nombre"
+    },
+    {
+      "type": "text",
+      "id": "name_field_name",
+      "label": "Nombre del Campo Nombre (para form)",
+      "default": "nombre"
+    },
+    {
+      "type": "text",
+      "id": "email_label",
+      "label": "Label del Campo Email",
+      "default": "Email"
+    },
+    {
+      "type": "text",
+      "id": "email_placeholder",
+      "label": "Placeholder del Campo Email",
+      "default": "tu@email.com"
+    },
+    {
+      "type": "text",
+      "id": "email_field_name",
+      "label": "Nombre del Campo Email (para form)",
+      "default": "email"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Texto del Botón",
+      "default": "Descargar Guía Gratis"
+    },
+    {
+      "type": "url",
+      "id": "form_action",
+      "label": "URL de Acción del Formulario (opcional)"
+    },
+    {
+      "type": "header",
+      "content": "Nota Inferior"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_note",
+      "label": "Mostrar nota",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "note_text",
+      "label": "Texto de la Nota",
+      "default": "📄 PDF de 20+ páginas con información científica"
+    },
+    {
+      "type": "header",
+      "content": "Colores"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Color de Fondo",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Color del Título",
+      "default": "#2D3748"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Color del Subtítulo",
+      "default": "#718096"
+    },
+    {
+      "type": "color",
+      "id": "label_color",
+      "label": "Color de Labels",
+      "default": "#2D3748"
+    },
+    {
+      "type": "color",
+      "id": "input_border_color",
+      "label": "Color de Borde de Inputs",
+      "default": "#E2E8F0"
+    },
+    {
+      "type": "color",
+      "id": "input_text_color",
+      "label": "Color de Texto de Inputs",
+      "default": "#2D3748"
+    },
+    {
+      "type": "color",
+      "id": "input_focus_color",
+      "label": "Color de Focus de Inputs",
+      "default": "#FF6B4A"
+    },
+    {
+      "type": "color",
+      "id": "note_color",
+      "label": "Color de la Nota",
+      "default": "#718096"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Popup Guía"
+    }
+  ]
+}
+{% endschema %}

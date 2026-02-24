@@ -1,0 +1,380 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "badge_text": "🔥 Producto Destacado",
+        "title": "Alcanza tu Máximo Potencial con HomaDropi",
+        "description": "Suplementos deportivos de alta calidad para potenciar tu rendimiento, aumentar tu fuerza y alcanzar tus objetivos fitness.",
+        "button_1_text": "Ver Producto",
+        "button_1_show_icon": true,
+        "button_2_text": "Descargar Guía Gratis",
+        "show_price_badge": true,
+        "price_badge": "$19.990",
+        "price_badge_text": "300g / 60 servicios",
+        "show_shipping": true,
+        "shipping_icon": "🚚",
+        "shipping_text": "Envío GRATIS a todo Chile - Contraentrega",
+        "show_features": true,
+        "show_bg_elements": true,
+        "bg_color": "#F7FAFC",
+        "text_color": "#2D3748",
+        "accent_color": "#FF6B4A",
+        "secondary_color": "#4ECDC4"
+      },
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon": "✓",
+            "text": "Productos 100% originales"
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon": "✓",
+            "text": "Envío gratis contraentrega"
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon": "✓",
+            "text": "Guía gratuita incluida"
+          }
+        }
+      },
+      "block_order": ["feature_1", "feature_2", "feature_3"]
+    },
+    "benefits": {
+      "type": "benefits",
+      "settings": {
+        "show_header": true,
+        "title": "¿Por qué elegir HomaDropi?",
+        "subtitle": "Nos comprometemos con tu éxito ofreciendo solo lo mejor",
+        "columns": 4,
+        "bg_color": "#FFFFFF",
+        "title_color": "#2D3748",
+        "subtitle_color": "#718096",
+        "card_bg_color": "#F7FAFC",
+        "icon_color": "#FF6B4A",
+        "card_title_color": "#2D3748",
+        "card_text_color": "#718096",
+        "padding_top": 80,
+        "padding_bottom": 80
+      },
+      "blocks": {
+        "benefit_1": {
+          "type": "benefit",
+          "settings": {
+            "icon_type": "emoji",
+            "emoji_icon": "✅",
+            "title": "Calidad Garantizada",
+            "text": "Productos 100% originales y certificados. Trabajamos solo con marcas reconocidas."
+          }
+        },
+        "benefit_2": {
+          "type": "benefit",
+          "settings": {
+            "icon_type": "emoji",
+            "emoji_icon": "🚚",
+            "title": "Envío Gratis",
+            "text": "Despacho sin costo a todo Chile. Paga solo cuando recibes tu producto."
+          }
+        },
+        "benefit_3": {
+          "type": "benefit",
+          "settings": {
+            "icon_type": "emoji",
+            "emoji_icon": "📚",
+            "title": "Guía Profesional",
+            "text": "Recibe nuestra guía completa sobre creatina con información científica."
+          }
+        },
+        "benefit_4": {
+          "type": "benefit",
+          "settings": {
+            "icon_type": "emoji",
+            "emoji_icon": "⭐",
+            "title": "Satisfacción Garantizada",
+            "text": "Tu satisfacción es nuestra prioridad. Estamos aquí para ayudarte."
+          }
+        }
+      },
+      "block_order": ["benefit_1", "benefit_2", "benefit_3", "benefit_4"]
+    },
+    "featured_product": {
+      "type": "featured-product",
+      "settings": {
+        "brand": "Vidanova Suples",
+        "product_title": "Creatina Monohidratada Micronizada PRO",
+        "description": "La creatina más estudiada y efectiva del mercado. Fórmula premium para máxima absorción y resultados.",
+        "price": "$19.990",
+        "currency": "CLP",
+        "price_note": "Incluye guía gratuita + envío gratis",
+        "button_text": "Comprar Ahora",
+        "show_guia_button": true,
+        "guia_button_text": "Ver Guía Gratis",
+        "show_description": true,
+        "show_specs": true,
+        "show_benefits": true,
+        "show_guarantee": true,
+        "guarantee_icon": "🛡️",
+        "guarantee_text": "Producto original garantizado · Envío contraentrega",
+        "bg_color_dark": "#2D3748",
+        "bg_color_light": "#1a202c",
+        "text_color": "#FFFFFF",
+        "description_color": "rgba(255,255,255,0.8)",
+        "accent_color": "#4ECDC4",
+        "price_color": "#FF6B4A",
+        "brand_bg_color": "#4ECDC4",
+        "brand_text_color": "#2D3748",
+        "padding_top": 80,
+        "padding_bottom": 80
+      },
+      "blocks": {
+        "spec_1": {
+          "type": "spec",
+          "settings": {
+            "value": "300g",
+            "label": "Contenido Neto"
+          }
+        },
+        "spec_2": {
+          "type": "spec",
+          "settings": {
+            "value": "60",
+            "label": "Servicios"
+          }
+        },
+        "spec_3": {
+          "type": "spec",
+          "settings": {
+            "value": "5g",
+            "label": "Por Servicio"
+          }
+        },
+        "spec_4": {
+          "type": "spec",
+          "settings": {
+            "value": "200",
+            "label": "Mesh"
+          }
+        },
+        "benefit_1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "💪",
+            "text": "Aumenta fuerza y potencia"
+          }
+        },
+        "benefit_2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "⚡",
+            "text": "Mejora rendimiento explosivo"
+          }
+        },
+        "benefit_3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "🧬",
+            "text": "Recuperación muscular"
+          }
+        },
+        "benefit_4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "🌿",
+            "text": "100% Pura - Sin sabor"
+          }
+        }
+      },
+      "block_order": ["spec_1", "spec_2", "spec_3", "spec_4", "benefit_1", "benefit_2", "benefit_3", "benefit_4"]
+    },
+    "guia_section": {
+      "type": "guia-section",
+      "settings": {
+        "badge": "📚 REGALO ESPECIAL",
+        "title": "Guía Completa de Creatina",
+        "description": "Descarga nuestra guía científica definitiva sobre creatina. Todo lo que necesitas saber antes de suplementarte:",
+        "show_pages_badge": true,
+        "pages_badge": "20+ páginas",
+        "show_button": true,
+        "button_text": "Descargar Guía Gratis",
+        "button_show_icon": true,
+        "show_list": true,
+        "bg_color": "#F7FAFC",
+        "badge_bg_color": "#4ECDC4",
+        "badge_text_color": "#2D3748",
+        "title_color": "#2D3748",
+        "description_color": "#718096",
+        "list_color": "#2D3748",
+        "pages_badge_bg_color": "#FF6B4A",
+        "pages_badge_text_color": "#FFFFFF",
+        "padding_top": 80,
+        "padding_bottom": 80
+      },
+      "blocks": {
+        "item_1": {
+          "type": "list_item",
+          "settings": {
+            "text": "✓ ¿Qué es la creatina y cómo funciona?"
+          }
+        },
+        "item_2": {
+          "type": "list_item",
+          "settings": {
+            "text": "✓ Beneficios científicamente probados"
+          }
+        },
+        "item_3": {
+          "type": "list_item",
+          "settings": {
+            "text": "✓ Dosis recomendadas y protocolos"
+          }
+        },
+        "item_4": {
+          "type": "list_item",
+          "settings": {
+            "text": "✓ Mitos y verdades desmentidos"
+          }
+        },
+        "item_5": {
+          "type": "list_item",
+          "settings": {
+            "text": "✓ Guía práctica de uso para hombres y mujeres"
+          }
+        },
+        "item_6": {
+          "type": "list_item",
+          "settings": {
+            "text": "✓ Referencias científicas incluidas"
+          }
+        }
+      },
+      "block_order": ["item_1", "item_2", "item_3", "item_4", "item_5", "item_6"]
+    },
+    "shipping": {
+      "type": "shipping-section",
+      "settings": {
+        "title": "Envío Gratis a Todo Chile",
+        "description": "Despacho sin costo a cualquier región de Chile. Paga solo cuando recibes tu producto en la puerta de tu casa.",
+        "icon_type": "svg",
+        "show_features": true,
+        "bg_color": "#FFFFFF",
+        "icon_color": "#FF6B4A",
+        "title_color": "#2D3748",
+        "description_color": "#718096",
+        "feature_bg_color": "#F7FAFC",
+        "feature_text_color": "#2D3748",
+        "padding_top": 80,
+        "padding_bottom": 80
+      },
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon": "🚚",
+            "text": "Despacho a todo Chile"
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon": "💰",
+            "text": "Pago contraentrega"
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon": "📦",
+            "text": "Embalaje seguro"
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "icon": "⚡",
+            "text": "Despacho rápido"
+          }
+        }
+      },
+      "block_order": ["feature_1", "feature_2", "feature_3", "feature_4"]
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "settings": {
+        "show_header": true,
+        "title": "Lo que dicen nuestros clientes",
+        "subtitle": "Experiencias reales de quienes confían en HomaDropi",
+        "columns": 3,
+        "show_stars": true,
+        "show_verified": true,
+        "verified_text": "✓ Compra verificada",
+        "bg_color": "#F7FAFC",
+        "title_color": "#2D3748",
+        "subtitle_color": "#718096",
+        "card_bg_color": "#FFFFFF",
+        "text_color": "#2D3748",
+        "author_color": "#2D3748",
+        "verified_color": "#48BB78",
+        "padding_top": 80,
+        "padding_bottom": 80
+      },
+      "blocks": {
+        "testimonial_1": {
+          "type": "testimonial",
+          "settings": {
+            "stars": 5,
+            "text": "Excelente producto, noté la diferencia en mis entrenamientos desde la primera semana. El envío fue súper rápido y la guía es muy completa.",
+            "author": "Carlos M."
+          }
+        },
+        "testimonial_2": {
+          "type": "testimonial",
+          "settings": {
+            "stars": 5,
+            "text": "Me encantó la creatina de Vidanova, se disuelve perfecto y no tiene sabor raro. El contraentrega me dio mucha confianza para comprar.",
+            "author": "Valentina R."
+          }
+        },
+        "testimonial_3": {
+          "type": "testimonial",
+          "settings": {
+            "stars": 5,
+            "text": "Producto 100% original, lo recomiendo totalmente. La guía gratuita es un plus increíble con información muy valiosa.",
+            "author": "Diego A."
+          }
+        }
+      },
+      "block_order": ["testimonial_1", "testimonial_2", "testimonial_3"]
+    },
+    "cta": {
+      "type": "cta-section",
+      "settings": {
+        "title": "¿Listo para potenciar tu rendimiento?",
+        "description": "Obtén tu creatina Vidanova PRO con envío gratis y guía completa incluida",
+        "button_1_text": "Comprar Ahora - $19.990",
+        "show_button_2": true,
+        "button_2_text": "Descargar Guía Gratis",
+        "show_note": true,
+        "note_text": "🚚 Envío gratis a todo Chile · 💰 Pago contraentrega · 📚 Guía incluida",
+        "bg_color_1": "#FF6B4A",
+        "bg_color_2": "#E85A3A",
+        "title_color": "#FFFFFF",
+        "description_color": "rgba(255,255,255,0.9)",
+        "note_color": "rgba(255,255,255,0.8)",
+        "button_bg_color": "#FFFFFF",
+        "button_text_color": "#FF6B4A",
+        "button_2_border_color": "rgba(255,255,255,0.5)",
+        "button_2_text_color": "#FFFFFF",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    }
+  },
+  "order": ["hero", "benefits", "featured_product", "guia_section", "shipping", "testimonials", "cta"]
+}

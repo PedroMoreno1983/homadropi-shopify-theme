@@ -1,0 +1,57 @@
+# Shopify Theme
+# Archivos y carpetas a ignorar
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Node.js (si usas herramientas de desarrollo)
+node_modules/
+npm-debug.log
+yarn-error.log
+package-lock.json
+yarn.lock
+
+# Archivos de configuración local
+config.yml
+.env
+.env.local
+
+# Archivos de caché
+.cache/
+*.cache
+
+# Archivos de log
+*.log
+
+# Archivos temporales
+tmp/
+temp/
+*.tmp
+
+# Archivos de backup
+*.bak
+*.backup
+
+# Configuración de Shopify CLI (si la usas)
+.shopify/
+
+# Archivos de compilación (si usas preprocesadores)
+dist/
+build/
+
+# Archivos de testing
+coverage/
+.nyc_output/
+
+# Otros
+*.zip
+*.tar.gz

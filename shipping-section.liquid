@@ -1,0 +1,250 @@
+{% comment %}
+  Sección Envío - Editable desde el editor de Shopify
+{% endcomment %}
+
+<section class="shipping-section" id="section-{{ section.id }}" data-section-id="{{ section.id }}">
+  <div class="container">
+    <div class="shipping-wrapper">
+      <div class="shipping-icon-large">
+        {% if section.settings.icon_type == 'svg' %}
+          {{ section.settings.svg_icon }}
+        {% else %}
+          <span style="font-size: 80px;">{{ section.settings.emoji_icon }}</span>
+        {% endif %}
+      </div>
+      
+      <div class="shipping-content">
+        <h2 class="shipping-title">{{ section.settings.title }}</h2>
+        <p class="shipping-description">{{ section.settings.description }}</p>
+        
+        {% if section.settings.show_features %}
+          <div class="shipping-features">
+            {% for block in section.blocks %}
+              {% if block.type == 'feature' %}
+                <div class="sf-item" {{ block.shopify_attributes }}>
+                  <span class="sf-icon">{{ block.settings.icon }}</span>
+                  <span>{{ block.settings.text }}</span>
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  #section-{{ section.id }} {
+    background-color: {{ section.settings.bg_color }};
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  
+  #section-{{ section.id }} .shipping-icon-large {
+    color: {{ section.settings.icon_color }};
+  }
+  
+  #section-{{ section.id }} .shipping-title {
+    color: {{ section.settings.title_color }};
+  }
+  
+  #section-{{ section.id }} .shipping-description {
+    color: {{ section.settings.description_color }};
+  }
+  
+  #section-{{ section.id }} .sf-item {
+    background-color: {{ section.settings.feature_bg_color }};
+  }
+  
+  #section-{{ section.id }} .sf-item span:last-child {
+    color: {{ section.settings.feature_text_color }};
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Envío",
+  "tag": "section",
+  "class": "section-shipping",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Contenido"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "Envío Gratis a Todo Chile"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Descripción",
+      "default": "Despacho sin costo a cualquier región de Chile. Paga solo cuando recibes tu producto en la puerta de tu casa."
+    },
+    {
+      "type": "header",
+      "content": "Ícono Principal"
+    },
+    {
+      "type": "select",
+      "id": "icon_type",
+      "label": "Tipo de Ícono",
+      "options": [
+        {
+          "value": "emoji",
+          "label": "Emoji"
+        },
+        {
+          "value": "svg",
+          "label": "SVG"
+        }
+      ],
+      "default": "svg"
+    },
+    {
+      "type": "text",
+      "id": "emoji_icon",
+      "label": "Emoji",
+      "default": "🚚"
+    },
+    {
+      "type": "html",
+      "id": "svg_icon",
+      "label": "Código SVG del Ícono",
+      "default": "<svg width='80' height='80' viewBox='0 0 80 80' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M10 50h60v20a6 6 0 01-6 6H16a6 6 0 01-6-6V50z' stroke='currentColor' stroke-width='3'/><path d='M5 50l6-12h58l6 12' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><circle cx='25' cy='68' r='6' stroke='currentColor' stroke-width='3'/><circle cx='55' cy='68' r='6' stroke='currentColor' stroke-width='3'/><path d='M40 20v20M30 30h20' stroke='currentColor' stroke-width='3' stroke-linecap='round'/></svg>"
+    },
+    {
+      "type": "header",
+      "content": "Elementos a Mostrar"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_features",
+      "label": "Mostrar características",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Colores"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Color de Fondo",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Color del Ícono",
+      "default": "#FF6B4A"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Color del Título",
+      "default": "#2D3748"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Color de la Descripción",
+      "default": "#718096"
+    },
+    {
+      "type": "color",
+      "id": "feature_bg_color",
+      "label": "Color de Fondo de Características",
+      "default": "#F7FAFC"
+    },
+    {
+      "type": "color",
+      "id": "feature_text_color",
+      "label": "Color de Texto de Características",
+      "default": "#2D3748"
+    },
+    {
+      "type": "header",
+      "content": "Espaciado"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Espaciado Superior",
+      "min": 0,
+      "max": 120,
+      "step": 10,
+      "default": 80,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Espaciado Inferior",
+      "min": 0,
+      "max": 120,
+      "step": 10,
+      "default": 80,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Característica",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Ícono/Emoji",
+          "default": "🚚"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Texto",
+          "default": "Despacho a todo Chile"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Envío",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "🚚",
+            "text": "Despacho a todo Chile"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "💰",
+            "text": "Pago contraentrega"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "📦",
+            "text": "Embalaje seguro"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "⚡",
+            "text": "Despacho rápido"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

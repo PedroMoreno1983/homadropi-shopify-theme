@@ -1,0 +1,359 @@
+{% comment %}
+  Footer - Editable desde el editor de Shopify
+{% endcomment %}
+
+<footer class="site-footer" data-section-id="{{ section.id }}">
+  <div class="container">
+    <div class="footer-wrapper">
+      <div class="footer-brand">
+        {% if section.settings.logo != blank %}
+          <img src="{{ section.settings.logo | img_url: 'medium' }}" 
+               alt="{{ shop.name }}" 
+               class="footer-logo"
+               width="{{ section.settings.logo_width }}">
+        {% else %}
+          <h3 class="footer-title">{{ shop.name }}</h3>
+        {% endif %}
+        
+        {% if section.settings.tagline != blank %}
+          <p class="footer-tagline">{{ section.settings.tagline }}</p>
+        {% endif %}
+        
+        {% if section.settings.show_social %}
+          <div class="footer-social">
+            {% if section.settings.instagram_url != blank %}
+              <a href="{{ section.settings.instagram_url }}" target="_blank" class="social-link" aria-label="Instagram">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="2"/>
+                  <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
+                  <circle cx="18" cy="6" r="1.5" fill="currentColor"/>
+                </svg>
+              </a>
+            {% endif %}
+            
+            {% if section.settings.whatsapp_url != blank %}
+              <a href="{{ section.settings.whatsapp_url }}" target="_blank" class="social-link" aria-label="WhatsApp">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 3.4L3 21z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            {% endif %}
+            
+            {% if section.settings.email != blank %}
+              <a href="mailto:{{ section.settings.email }}" class="social-link" aria-label="Email">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="2" y="5" width="20" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
+                  <path d="M2 5l10 7 10-7" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </a>
+            {% endif %}
+            
+            {% if section.settings.facebook_url != blank %}
+              <a href="{{ section.settings.facebook_url }}" target="_blank" class="social-link" aria-label="Facebook">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+      
+      {% if section.settings.show_menu_columns %}
+        <div class="footer-links">
+          {% for block in section.blocks %}
+            {% if block.type == 'menu_column' %}
+              <div class="footer-column" {{ block.shopify_attributes }}>
+                <h4 class="footer-heading">{{ block.settings.title }}</h4>
+                <ul class="footer-list">
+                  {% for link in linklists[block.settings.menu].links %}
+                    <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                  {% endfor %}
+                </ul>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+    
+    {% if section.settings.show_copyright %}
+      <div class="footer-bottom">
+        <p>{{ section.settings.copyright_text | replace: '[year]', 'now' | date: '%Y' | replace: '[shop]', shop.name }}</p>
+      </div>
+    {% endif %}
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: {{ section.settings.bg_color }};
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  
+  .site-footer .footer-title {
+    color: {{ section.settings.logo_color }};
+  }
+  
+  .site-footer .footer-tagline {
+    color: {{ section.settings.tagline_color }};
+  }
+  
+  .site-footer .social-link {
+    color: {{ section.settings.social_color }};
+  }
+  
+  .site-footer .social-link:hover {
+    color: {{ section.settings.social_hover_color }};
+  }
+  
+  .site-footer .footer-heading {
+    color: {{ section.settings.heading_color }};
+  }
+  
+  .site-footer .footer-list a,
+  .site-footer .footer-list li {
+    color: {{ section.settings.link_color }};
+  }
+  
+  .site-footer .footer-list a:hover {
+    color: {{ section.settings.link_hover_color }};
+  }
+  
+  .site-footer .footer-bottom {
+    border-top-color: {{ section.settings.border_color }};
+  }
+  
+  .site-footer .footer-bottom p {
+    color: {{ section.settings.copyright_color }};
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Footer",
+  "tag": "footer",
+  "class": "section-footer",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Logo"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo del Footer"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "Ancho del Logo",
+      "min": 50,
+      "max": 300,
+      "step": 10,
+      "default": 200,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Tagline"
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Tagline",
+      "default": "Suplementos deportivos de calidad para tu mejor versión"
+    },
+    {
+      "type": "header",
+      "content": "Redes Sociales"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social",
+      "label": "Mostrar redes sociales",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "URL de Instagram"
+    },
+    {
+      "type": "url",
+      "id": "whatsapp_url",
+      "label": "URL de WhatsApp"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Email"
+    },
+    {
+      "type": "url",
+      "id": "facebook_url",
+      "label": "URL de Facebook"
+    },
+    {
+      "type": "header",
+      "content": "Columnas de Menú"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_menu_columns",
+      "label": "Mostrar columnas de menú",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Copyright"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_copyright",
+      "label": "Mostrar copyright",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Texto de Copyright",
+      "default": "© [year] [shop]. Todos los derechos reservados.",
+      "info": "Usa [year] para el año actual y [shop] para el nombre de la tienda"
+    },
+    {
+      "type": "header",
+      "content": "Colores"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Color de Fondo",
+      "default": "#2D3748"
+    },
+    {
+      "type": "color",
+      "id": "logo_color",
+      "label": "Color del Logo (texto)",
+      "default": "#FF6B4A"
+    },
+    {
+      "type": "color",
+      "id": "tagline_color",
+      "label": "Color del Tagline",
+      "default": "rgba(255,255,255,0.7)"
+    },
+    {
+      "type": "color",
+      "id": "social_color",
+      "label": "Color de Redes Sociales",
+      "default": "rgba(255,255,255,0.7)"
+    },
+    {
+      "type": "color",
+      "id": "social_hover_color",
+      "label": "Color de Redes Sociales al Pasar",
+      "default": "#FF6B4A"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Color de Títulos de Columnas",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "link_color",
+      "label": "Color de Links",
+      "default": "rgba(255,255,255,0.7)"
+    },
+    {
+      "type": "color",
+      "id": "link_hover_color",
+      "label": "Color de Links al Pasar",
+      "default": "#FF6B4A"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Color del Borde Inferior",
+      "default": "rgba(255,255,255,0.1)"
+    },
+    {
+      "type": "color",
+      "id": "copyright_color",
+      "label": "Color del Copyright",
+      "default": "rgba(255,255,255,0.5)"
+    },
+    {
+      "type": "header",
+      "content": "Espaciado"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Espaciado Superior",
+      "min": 0,
+      "max": 120,
+      "step": 10,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Espaciado Inferior",
+      "min": 0,
+      "max": 120,
+      "step": 10,
+      "default": 24,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu_column",
+      "name": "Columna de Menú",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Título de la Columna",
+          "default": "Enlaces Rápidos"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menú"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer",
+      "blocks": [
+        {
+          "type": "menu_column",
+          "settings": {
+            "title": "Enlaces Rápidos"
+          }
+        },
+        {
+          "type": "menu_column",
+          "settings": {
+            "title": "Atención al Cliente"
+          }
+        },
+        {
+          "type": "menu_column",
+          "settings": {
+            "title": "Contacto"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

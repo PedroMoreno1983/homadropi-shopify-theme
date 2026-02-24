@@ -1,0 +1,79 @@
+{
+  "general": {
+    "meta": {
+      "tags": "Etiquetado \"{{ tags }}\"",
+      "page": "Página {{ page }}"
+    },
+    "404": {
+      "title": "Página no encontrada",
+      "subtext": "Lo sentimos, la página que buscas no existe.",
+      "link": "Volver al inicio"
+    },
+    "pagination": {
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "current_page": "Página {{ current }} de {{ total }}"
+    },
+    "search": {
+      "placeholder": "Buscar...",
+      "submit": "Buscar",
+      "close": "Cerrar búsqueda",
+      "results_for": "Resultados para \"{{ terms }}\"",
+      "no_results": "No se encontraron resultados"
+    },
+    "cart": {
+      "title": "Carrito",
+      "empty": "Tu carrito está vacío",
+      "continue_shopping": "Seguir comprando",
+      "item_added": "Producto agregado al carrito",
+      "subtotal": "Subtotal",
+      "shipping": "Envío",
+      "total": "Total",
+      "checkout": "Finalizar compra",
+      "update": "Actualizar carrito",
+      "remove": "Eliminar"
+    },
+    "newsletter_form": {
+      "newsletter_email": "Email",
+      "submit": "Suscribirse",
+      "success": "¡Gracias por suscribirte!"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Agregar al carrito",
+      "sold_out": "Agotado",
+      "unavailable": "No disponible",
+      "quantity": "Cantidad",
+      "description": "Descripción",
+      "share": "Compartir",
+      "vendor": "Marca"
+    }
+  },
+  "collections": {
+    "general": {
+      "view_all": "Ver todos",
+      "no_matches": "No se encontraron productos"
+    }
+  },
+  "customer": {
+    "account": {
+      "title": "Mi cuenta",
+      "details": "Detalles de la cuenta",
+      "view_addresses": "Ver direcciones",
+      "sign_out": "Cerrar sesión"
+    },
+    "login": {
+      "title": "Iniciar sesión",
+      "email": "Email",
+      "password": "Contraseña",
+      "submit": "Ingresar",
+      "forgot_password": "¿Olvidaste tu contraseña?",
+      "create_account": "Crear cuenta"
+    },
+    "register": {
+      "title": "Crear cuenta",
+      "submit": "Crear cuenta"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "header",
+  "name": "Header Group",
+  "sections": {
+    "header": {
+      "type": "header",
+      "settings": {
+        "logo_width": 180,
+        "show_menu": true,
+        "menu": "main-menu",
+        "show_cart": true,
+        "show_mobile_menu": true,
+        "sticky": true,
+        "bg_color": "rgba(255, 255, 255, 0.95)",
+        "logo_text_color": "#FF6B4A",
+        "link_color": "#2D3748",
+        "link_hover_color": "#FF6B4A",
+        "cart_color": "#2D3748",
+        "cart_hover_color": "#FF6B4A",
+        "cart_badge_color": "#FF6B4A",
+        "cart_badge_text_color": "#FFFFFF",
+        "mobile_menu_color": "#2D3748",
+        "mobile_menu_bg_color": "#FFFFFF",
+        "mobile_menu_link_color": "#2D3748"
+      }
+    }
+  },
+  "order": ["header"]
+}

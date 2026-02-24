@@ -1,0 +1,233 @@
+{% comment %}
+  Sección CTA Final - Editable desde el editor de Shopify
+{% endcomment %}
+
+<section class="cta-section" id="section-{{ section.id }}" data-section-id="{{ section.id }}">
+  <div class="container">
+    <div class="cta-wrapper">
+      <h2 class="cta-title">{{ section.settings.title }}</h2>
+      
+      {% if section.settings.description != blank %}
+        <p class="cta-description">{{ section.settings.description }}</p>
+      {% endif %}
+      
+      <div class="cta-actions">
+        {% if section.settings.button_1_text != blank %}
+          <a href="{{ section.settings.button_1_link }}" class="btn btn-primary btn-xlarge">
+            {{ section.settings.button_1_text }}
+          </a>
+        {% endif %}
+        
+        {% if section.settings.show_button_2 %}
+          <button class="btn btn-secondary btn-xlarge" onclick="openGuiaPopup()">
+            {{ section.settings.button_2_text }}
+          </button>
+        {% endif %}
+      </div>
+      
+      {% if section.settings.show_note %}
+        <div class="cta-note">
+          <span>{{ section.settings.note_text }}</span>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<style>
+  #section-{{ section.id }} {
+    background: linear-gradient(135deg, {{ section.settings.bg_color_1 }} 0%, {{ section.settings.bg_color_2 }} 100%);
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  
+  #section-{{ section.id }} .cta-title {
+    color: {{ section.settings.title_color }};
+  }
+  
+  #section-{{ section.id }} .cta-description {
+    color: {{ section.settings.description_color }};
+  }
+  
+  #section-{{ section.id }} .cta-note {
+    color: {{ section.settings.note_color }};
+  }
+  
+  #section-{{ section.id }} .btn-primary {
+    background: {{ section.settings.button_bg_color }};
+    color: {{ section.settings.button_text_color }};
+  }
+  
+  #section-{{ section.id }} .btn-secondary {
+    border-color: {{ section.settings.button_2_border_color }};
+    color: {{ section.settings.button_2_text_color }};
+  }
+</style>
+
+{% schema %}
+{
+  "name": "CTA Final",
+  "tag": "section",
+  "class": "section-cta",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Contenido"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "¿Listo para potenciar tu rendimiento?"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Descripción",
+      "default": "Obtén tu creatina Vidanova PRO con envío gratis y guía completa incluida"
+    },
+    {
+      "type": "header",
+      "content": "Botón Principal"
+    },
+    {
+      "type": "text",
+      "id": "button_1_text",
+      "label": "Texto del Botón",
+      "default": "Comprar Ahora - $19.990"
+    },
+    {
+      "type": "url",
+      "id": "button_1_link",
+      "label": "Link del Botón"
+    },
+    {
+      "type": "header",
+      "content": "Botón Secundario"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_button_2",
+      "label": "Mostrar botón secundario",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "button_2_text",
+      "label": "Texto del Botón Secundario",
+      "default": "Descargar Guía Gratis"
+    },
+    {
+      "type": "header",
+      "content": "Nota Inferior"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_note",
+      "label": "Mostrar nota",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "note_text",
+      "label": "Texto de la Nota",
+      "default": "🚚 Envío gratis a todo Chile · 💰 Pago contraentrega · 📚 Guía incluida"
+    },
+    {
+      "type": "header",
+      "content": "Colores de Fondo"
+    },
+    {
+      "type": "color",
+      "id": "bg_color_1",
+      "label": "Color de Fondo 1",
+      "default": "#FF6B4A"
+    },
+    {
+      "type": "color",
+      "id": "bg_color_2",
+      "label": "Color de Fondo 2",
+      "default": "#E85A3A"
+    },
+    {
+      "type": "header",
+      "content": "Colores de Texto"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Color del Título",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Color de la Descripción",
+      "default": "rgba(255,255,255,0.9)"
+    },
+    {
+      "type": "color",
+      "id": "note_color",
+      "label": "Color de la Nota",
+      "default": "rgba(255,255,255,0.8)"
+    },
+    {
+      "type": "header",
+      "content": "Colores de Botones"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Color de Fondo Botón Principal",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Color de Texto Botón Principal",
+      "default": "#FF6B4A"
+    },
+    {
+      "type": "color",
+      "id": "button_2_border_color",
+      "label": "Color de Borde Botón Secundario",
+      "default": "rgba(255,255,255,0.5)"
+    },
+    {
+      "type": "color",
+      "id": "button_2_text_color",
+      "label": "Color de Texto Botón Secundario",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "header",
+      "content": "Espaciado"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Espaciado Superior",
+      "min": 0,
+      "max": 120,
+      "step": 10,
+      "default": 80,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Espaciado Inferior",
+      "min": 0,
+      "max": 120,
+      "step": 10,
+      "default": 80,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "CTA Final"
+    }
+  ]
+}
+{% endschema %}

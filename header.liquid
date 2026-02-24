@@ -1,0 +1,296 @@
+{% comment %}
+  Header - Editable desde el editor de Shopify
+{% endcomment %}
+
+<header class="site-header" data-section-id="{{ section.id }}" data-section-type="header">
+  <div class="container">
+    <div class="header-wrapper">
+      <div class="header-logo">
+        <a href="/" class="logo-link">
+          {% if section.settings.logo != blank %}
+            <img src="{{ section.settings.logo | img_url: 'medium' }}" 
+                 alt="{{ shop.name }}" 
+                 class="logo-image"
+                 width="{{ section.settings.logo_width }}"
+                 loading="eager">
+          {% else %}
+            <span class="logo-text">{{ shop.name }}</span>
+          {% endif %}
+        </a>
+      </div>
+      
+      {% if section.settings.show_menu %}
+        <nav class="header-nav">
+          <ul class="nav-list">
+            {% for link in linklists[section.settings.menu].links %}
+              <li class="nav-item">
+                <a href="{{ link.url }}" class="nav-link">{{ link.title }}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        </nav>
+      {% endif %}
+      
+      <div class="header-actions">
+        {% if section.settings.show_cart %}
+          <a href="/cart" class="cart-link">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 6h15l-1.5 9h-12L6 6z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="9" cy="20" r="1.5" fill="currentColor"/>
+              <circle cx="18" cy="20" r="1.5" fill="currentColor"/>
+              <path d="M6 6L5 3H2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="cart-count" data-cart-count>{{ cart.item_count }}</span>
+          </a>
+        {% endif %}
+        
+        {% if section.settings.show_mobile_menu %}
+          <button class="mobile-menu-toggle" aria-label="Menú" onclick="toggleMobileMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  
+  {% if section.settings.show_mobile_menu %}
+    <div class="mobile-menu" id="mobile-menu">
+      <ul class="mobile-nav-list">
+        {% for link in linklists[section.settings.menu].links %}
+          <li class="mobile-nav-item">
+            <a href="{{ link.url }}" class="mobile-nav-link">{{ link.title }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+</header>
+
+<style>
+  .site-header {
+    background-color: {{ section.settings.bg_color }};
+    {% if section.settings.sticky %}
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    {% endif %}
+  }
+  
+  .site-header .logo-text {
+    color: {{ section.settings.logo_text_color }};
+  }
+  
+  .site-header .nav-link {
+    color: {{ section.settings.link_color }};
+  }
+  
+  .site-header .nav-link:hover {
+    color: {{ section.settings.link_hover_color }};
+  }
+  
+  .site-header .nav-link::after {
+    background: {{ section.settings.link_hover_color }};
+  }
+  
+  .site-header .cart-link {
+    color: {{ section.settings.cart_color }};
+  }
+  
+  .site-header .cart-link:hover {
+    color: {{ section.settings.cart_hover_color }};
+  }
+  
+  .site-header .cart-count {
+    background: {{ section.settings.cart_badge_color }};
+    color: {{ section.settings.cart_badge_text_color }};
+  }
+  
+  .site-header .mobile-menu-toggle span {
+    background: {{ section.settings.mobile_menu_color }};
+  }
+  
+  .mobile-menu {
+    background-color: {{ section.settings.mobile_menu_bg_color }};
+  }
+  
+  .mobile-nav-link {
+    color: {{ section.settings.mobile_menu_link_color }};
+  }
+</style>
+
+<script>
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobile-menu');
+  const toggle = document.querySelector('.mobile-menu-toggle');
+  
+  if (menu && toggle) {
+    menu.classList.toggle('active');
+    toggle.classList.toggle('active');
+    
+    const spans = toggle.querySelectorAll('span');
+    if (toggle.classList.contains('active')) {
+      spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+      spans[1].style.opacity = '0';
+      spans[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
+    } else {
+      spans[0].style.transform = '';
+      spans[1].style.opacity = '';
+      spans[2].style.transform = '';
+    }
+  }
+}
+</script>
+
+{% schema %}
+{
+  "name": "Header",
+  "tag": "header",
+  "class": "section-header",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Logo"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "Ancho del Logo",
+      "min": 50,
+      "max": 300,
+      "step": 10,
+      "default": 180,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Navegación"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_menu",
+      "label": "Mostrar menú",
+      "default": true
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menú",
+      "default": "main-menu"
+    },
+    {
+      "type": "header",
+      "content": "Carrito"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart",
+      "label": "Mostrar carrito",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Menú Móvil"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_mobile_menu",
+      "label": "Mostrar menú móvil",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Comportamiento"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky",
+      "label": "Header fijo (sticky)",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Colores"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Color de Fondo",
+      "default": "rgba(255, 255, 255, 0.95)"
+    },
+    {
+      "type": "color",
+      "id": "logo_text_color",
+      "label": "Color del Texto del Logo",
+      "default": "#FF6B4A"
+    },
+    {
+      "type": "color",
+      "id": "link_color",
+      "label": "Color de Links",
+      "default": "#2D3748"
+    },
+    {
+      "type": "color",
+      "id": "link_hover_color",
+      "label": "Color de Links al Pasar",
+      "default": "#FF6B4A"
+    },
+    {
+      "type": "color",
+      "id": "cart_color",
+      "label": "Color del Carrito",
+      "default": "#2D3748"
+    },
+    {
+      "type": "color",
+      "id": "cart_hover_color",
+      "label": "Color del Carrito al Pasar",
+      "default": "#FF6B4A"
+    },
+    {
+      "type": "color",
+      "id": "cart_badge_color",
+      "label": "Color del Badge del Carrito",
+      "default": "#FF6B4A"
+    },
+    {
+      "type": "color",
+      "id": "cart_badge_text_color",
+      "label": "Color del Texto del Badge",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "mobile_menu_color",
+      "label": "Color del Icono de Menú Móvil",
+      "default": "#2D3748"
+    },
+    {
+      "type": "color",
+      "id": "mobile_menu_bg_color",
+      "label": "Color de Fondo del Menú Móvil",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "mobile_menu_link_color",
+      "label": "Color de Links del Menú Móvil",
+      "default": "#2D3748"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Header"
+    }
+  ]
+}
+{% endschema %}

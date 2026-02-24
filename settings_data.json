@@ -1,0 +1,15 @@
+{
+  "current": {
+    "color_primary": "#FF6B4A",
+    "color_secondary": "#4ECDC4",
+    "color_dark": "#2D3748",
+    "color_light": "#F7FAFC",
+    "type_header_font": "inter_n7",
+    "type_body_font": "inter_n4",
+    "social_instagram": "@homadropi",
+    "social_whatsapp": "+56912345678",
+    "social_email": "contacto@homadropi.cl",
+    "envio_titulo": "Envío Gratis a Todo Chile",
+    "envio_descripcion": "Despacho gratis contraentrega a todo Chile. Paga cuando recibes tu producto."
+  }
+}
